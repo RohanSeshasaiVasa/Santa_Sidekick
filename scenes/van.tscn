@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c11tm6444ldsc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ory5"]
+size = Vector3(2.4, 1.8, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0vglw"]
+size = Vector3(2.4, 0.2, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pyp5x"]
+size = Vector3(0.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5df7p"]
+size = Vector3(0.2, 0.8, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41kux"]
+size = Vector3(2.4, 0.8, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3ory5"]
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0vglw"]
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pyp5x"]
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5df7p"]
+height = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ewbuq"]
+size = Vector3(2.4, 1.8, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ory5"]
+size = Vector3(2.4, 0.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5sve"]
+size = Vector3(0.2, 0.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04dlc"]
+size = Vector3(0.2, 0.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fpyd8"]
+size = Vector3(2.4, 0.8, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vglw"]
+size = Vector3(2.9, 2.6, 5)
+
+[node name="Van" type="AnimatableBody3D" unique_id=385618146]
+sync_to_physics = false
+
+[node name="CabMesh" type="MeshInstance3D" parent="." unique_id=1244216650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.6)
+mesh = SubResource("BoxMesh_3ory5")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=954728412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.7)
+mesh = SubResource("BoxMesh_0vglw")
+
+[node name="LeftMesh" type="MeshInstance3D" parent="." unique_id=419231472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.2, 0.7)
+mesh = SubResource("BoxMesh_pyp5x")
+
+[node name="RightMesh" type="MeshInstance3D" parent="." unique_id=1521845278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.2, 0.7)
+mesh = SubResource("BoxMesh_5df7p")
+
+[node name="BackMesh" type="MeshInstance3D" parent="." unique_id=634898070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 2.2)
+mesh = SubResource("BoxMesh_41kux")
+
+[node name="Wheel1" type="MeshInstance3D" parent="." unique_id=926632244]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2, 0.5, -1.5)
+mesh = SubResource("CylinderMesh_3ory5")
+
+[node name="Wheel2" type="MeshInstance3D" parent="." unique_id=1905366343]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.2, 0.5, -1.5)
+mesh = SubResource("CylinderMesh_0vglw")
+
+[node name="Wheel3" type="MeshInstance3D" parent="." unique_id=44560113]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2, 0.5, 1.5)
+mesh = SubResource("CylinderMesh_pyp5x")
+
+[node name="Wheel4" type="MeshInstance3D" parent="." unique_id=1355943085]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.2, 0.5, 1.5)
+mesh = SubResource("CylinderMesh_5df7p")
+
+[node name="CabShape" type="CollisionShape3D" parent="." unique_id=1992061237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.6)
+shape = SubResource("BoxShape3D_ewbuq")
+
+[node name="FloorShape" type="CollisionShape3D" parent="." unique_id=304897826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.7)
+shape = SubResource("BoxShape3D_3ory5")
+
+[node name="LeftShape" type="CollisionShape3D" parent="." unique_id=620780932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.2, 0.7)
+shape = SubResource("BoxShape3D_f5sve")
+
+[node name="RightShape" type="CollisionShape3D" parent="." unique_id=2082994611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.2, 0.7)
+shape = SubResource("BoxShape3D_04dlc")
+
+[node name="BackShape" type="CollisionShape3D" parent="." unique_id=740552765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 2.2)
+shape = SubResource("BoxShape3D_fpyd8")
+
+[node name="Cargo" type="Area3D" parent="." unique_id=46045829]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cargo" unique_id=1071348257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_0vglw")

@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cg4clhgjp7wdi"]
+
+[ext_resource type="Script" uid="uid://da0ahyua0pixd" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bbvr8cr8fc2ag" path="res://scripts/camera_rig.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://dmwu1nanba1yo" path="res://scripts/thrower.gd" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_g2els"]
+size = Vector3(0.2, 0.2, 0.25)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g2els"]
+radius = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhqgy"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g2els"]
+material = SubResource("StandardMaterial3D_qhqgy")
+radius = 0.07
+height = 0.14
+
+[node name="Player" type="CharacterBody3D" unique_id=1253681866]
+collision_layer = 2
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1928638545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="Visual" type="Node3D" parent="." unique_id=474295572]
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=534322341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_u8vuu")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual" unique_id=479872333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.45)
+mesh = SubResource("BoxMesh_g2els")
+
+[node name="HoldPoint" type="Marker3D" parent="Visual" unique_id=168929082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.5, -0.4)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=270454624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("2_g2els")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=1658304800]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0)
+spring_length = 4.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=504367451]
+
+[node name="PickupArea" type="Area3D" parent="." unique_id=443438721]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea" unique_id=1089858088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_g2els")
+
+[node name="Thrower" type="Node3D" parent="." unique_id=896843438]
+script = ExtResource("3_qhqgy")
+
+[node name="AimDots" type="Node3D" parent="Thrower" unique_id=700658956]
+
+[node name="Dot1" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1183150512]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot2" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1833020226]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot3" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1590890993]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot4" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1430298462]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot5" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=608789366]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot6" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=317401399]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot7" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1078355286]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot8" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=591151084]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot9" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=262118596]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot10" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1827241263]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot11" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=73945731]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot12" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1611393784]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot13" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=941300269]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot14" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1316007953]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot15" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1114321186]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot16" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1249532140]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot17" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1807234911]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot18" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1667073020]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot19" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1045557507]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot20" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=391873017]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot21" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1048694526]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot22" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1476107781]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot23" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=517606528]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot24" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=589977112]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot25" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=657736316]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot26" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=379719955]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot27" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1236092338]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot28" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=2070747907]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot29" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1898999940]
+mesh = SubResource("SphereMesh_g2els")
+
+[node name="Dot30" type="MeshInstance3D" parent="Thrower/AimDots" unique_id=1699103293]
+mesh = SubResource("SphereMesh_g2els")
