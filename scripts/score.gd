@@ -1,14 +1,43 @@
 extends CanvasLayer
 
+@export var round_time := 120.0
+
 var delivered := 0
+var time_left := 0.0
 
 @onready var score_label: Label = $ScoreLabel
+@onready var time_label: Label = $TimeLabel
+@onready var game_over_label: Label = $GameOverLabel
 @onready var van: Node3D = $"../VanPath/VanFollow/Van"
 @onready var cargo: Area3D = $"../VanPath/VanFollow/Van/Cargo"
 
+func _ready() -> void:
+	time_left = round_time
+	game_over_label.hide()
+
 func _physics_process(delta: float) -> void:
+	if get_tree().paused:
+		if Input.is_action_just_pressed("restart"):
+			get_tree().paused = false
+			get_tree().reload_current_scene()
+		return
+	
 	for body in cargo.get_overlapping_bodies():
 		_try_deliver(body)
+		
+	_update_timer(delta)
+	
+func _update_timer(delta: float) -> void:
+	time_left = maxf(time_left - delta, 0.0)
+	var seconds := ceili(time_left)
+	time_label.text = "Time: %d:%02d" % [floori(seconds/ 60.0), seconds % 60]
+	if time_left == 0.0:
+		_end_round()
+	
+func _end_round() -> void:
+	game_over_label.text = "TIME'S UP !\nDelivered: %d\nPress R to play again" % delivered
+	game_over_label.show()
+	get_tree().paused = true
 	
 func _try_deliver(body: Node3D) -> void:
 	if not body is RigidBody3D or body.freeze or not body.has_meta("thrown_at"):

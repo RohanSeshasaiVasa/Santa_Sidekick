@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://08wqnlsffl81"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2x682"]
+albedo_color = Color(0, 0, 0.54509807, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7j8ug"]
+material = SubResource("StandardMaterial3D_2x682")
+size = Vector3(6, 16, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2x682"]
+size = Vector3(6.2, 0.4, 6.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ay4al"]
+albedo_color = Color(1, 0.36078432, 0, 1)
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ay4al"]
+material = SubResource("StandardMaterial3D_ay4al")
+size = Vector3(6.1, 1, 6.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktxwe"]
+size = Vector3(6, 16.4, 6)
+
+[node name="Tower" type="StaticBody3D" unique_id=2090479715]
+
+[node name="Walls" type="MeshInstance3D" parent="." unique_id=175022446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+mesh = SubResource("BoxMesh_7j8ug")
+
+[node name="SnowCap" type="MeshInstance3D" parent="." unique_id=856937240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.2, 0)
+mesh = SubResource("BoxMesh_2x682")
+
+[node name="Band1" type="MeshInstance3D" parent="." unique_id=1703148454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+mesh = SubResource("BoxMesh_ay4al")
+
+[node name="Band2" type="MeshInstance3D" parent="." unique_id=1715942121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+mesh = SubResource("BoxMesh_ay4al")
+
+[node name="Band3" type="MeshInstance3D" parent="." unique_id=142543523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+mesh = SubResource("BoxMesh_ay4al")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=898243078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, 0)
+shape = SubResource("BoxShape3D_ktxwe")

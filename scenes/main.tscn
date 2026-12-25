@@ -7,25 +7,50 @@
 [ext_resource type="FontFile" uid="uid://bdef2qomv0h3q" path="res://assets_models/PixelifySans-Bold.ttf" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://dq5hjjs6yodo5" path="res://scripts/score.gd" id="5_tefeu"]
 [ext_resource type="Script" uid="uid://bsluumg0k2cav" path="res://scripts/spawner.gd" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://08wqnlsffl81" path="res://scenes/tower.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://bpsqfiyqwchu4" path="res://scenes/house.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://ceiob1njpvihf" path="res://scenes/swing_point.tscn" id="10_choun"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_sgp6g"]
-size = Vector3(60, 1, 60)
+size = Vector3(140, 1, 140)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sgp6g"]
-size = Vector3(60, 1, 60)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
-size = Vector3(2, 1, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_sugp2"]
-size = Vector3(2, 1, 2)
+size = Vector3(140, 1, 140)
 
 [sub_resource type="Curve3D" id="Curve3D_jyhfs"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6, 0, 10, 0, 0, 0, 3.3, 0, 0, 6, 0, 10, 0, 0, 3.3, 0, 0, 0, 12, 0, 4, 0, 0, 0, 0, 0, -3.3, 12, 0, -12, 3.3, 0, 0, 0, 0, 0, 6, 0, -18, 0, 0, 0, -3.3, 0, 0, -6, 0, -18, 0, 0, -3.3, 0, 0, 0, -12, 0, -12, 0, 0, 0, 0, 0, 3.3, -12, 0, 4, -3.3, 0, 0, 0, 0, 0, -6, 0, 10),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -24, 0, 30, 0, 0, 0, 3.3, 0, 0, 24, 0, 30, 0, 0, 3.3, 0, 0, 0, 30, 0, 24, 0, 0, 0, 0, 0, -3.3, 30, 0, -24, 3.3, 0, 0, 0, 0, 0, 24, 0, -30, 0, 0, 0, -3.3, 0, 0, -24, 0, -30, 0, 0, -3.3, 0, 0, 0, -30, 0, -24, 0, 0, 0, 0, 0, 3.3, -30, 0, 24, -3.3, 0, 0, 0, 0, 0, -24, 0, 30),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_choun"]
+albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85g3d"]
+material = SubResource("StandardMaterial3D_choun")
+size = Vector3(66, 0.1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya4ey"]
+albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_choun"]
+material = SubResource("StandardMaterial3D_ya4ey")
+size = Vector3(66, 0.1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trceg"]
+albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ya4ey"]
+material = SubResource("StandardMaterial3D_trceg")
+size = Vector3(6, 0.1, 54)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkv2x"]
+albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eb6dy"]
+material = SubResource("StandardMaterial3D_jkv2x")
+size = Vector3(6, 0.1, 54)
 
 [node name="Main" type="Node3D" unique_id=1486461311]
 
@@ -38,18 +63,8 @@ mesh = SubResource("BoxMesh_sgp6g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2024698178]
 shape = SubResource("BoxShape3D_sgp6g")
 
-[node name="Box" type="StaticBody3D" parent="." unique_id=964406494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=97028764]
-mesh = SubResource("BoxMesh_0wfyh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Box" unique_id=135082086]
-shape = SubResource("BoxShape3D_sugp2")
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1811140770]
 transform = Transform3D(0.76604444, -0.45451945, 0.45451945, 0, 0.70710677, 0.70710677, -0.6427876, -0.5416752, 0.5416752, 0, 0, 0)
-shadow_enabled = true
 
 [node name="Player" parent="." unique_id=1253681866 instance=ExtResource("1_o5qli")]
 
@@ -57,13 +72,15 @@ shadow_enabled = true
 curve = SubResource("Curve3D_jyhfs")
 
 [node name="VanFollow" type="PathFollow3D" parent="VanPath" unique_id=751654128]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, 10)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24, 0, 30)
 rotation_mode = 1
 script = ExtResource("2_sugp2")
+speed = 8.0
 
 [node name="Van" parent="VanPath/VanFollow" unique_id=385618146 instance=ExtResource("2_0wfyh")]
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=1539812822]
+process_mode = 3
 script = ExtResource("5_tefeu")
 
 [node name="ScoreLabel" type="Label" parent="Hud" unique_id=222193376]
@@ -76,17 +93,193 @@ theme_override_font_sizes/font_size = 40
 text = "Delivered: 0"
 
 [node name="TimeLabel" type="Label" parent="Hud" unique_id=2066556552]
-offset_right = 40.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.5
+offset_right = 39.5
 offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 40
+text = "Time: 2:00"
 
 [node name="GameOverLabel" type="Label" parent="Hud" unique_id=1301681248]
-offset_right = 40.0
-offset_bottom = 23.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpBar" type="ProgressBar" parent="Hud" unique_id=2089943444]
+custom_minimum_size = Vector2(300, 20)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -27.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+show_percentage = false
+
+[node name="Crosshair" type="Control" parent="Hud" unique_id=257333239]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Horizontal" type="ColorRect" parent="Hud/Crosshair" unique_id=2077450546]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -1.0
+offset_right = 9.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vertical" type="ColorRect" parent="Hud/Crosshair" unique_id=506443514]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -9.0
+offset_right = 1.0
+offset_bottom = 9.0
+mouse_filter = 2
 
 [node name="Spawner" type="Node3D" parent="." unique_id=583909646]
 script = ExtResource("6_tefeu")
 parcel_scene = ExtResource("4_jyhfs")
+max_parcels = 10
+area_min = Vector2(-26, -26)
+area_max = Vector2(26, 26)
 
 [node name="SpawnTimer" type="Timer" parent="Spawner" unique_id=382102316]
 wait_time = 2.0
 autostart = true
+
+[node name="City" type="Node3D" parent="." unique_id=1493106342]
+
+[node name="Tower1" parent="City" unique_id=2090479715 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
+
+[node name="Tower2" parent="City" unique_id=682363733 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -5)
+
+[node name="Tower3" parent="City" unique_id=395165533 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="House1" parent="City" unique_id=2018808898 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+
+[node name="House2" parent="City" unique_id=1517584183 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="House3" parent="City" unique_id=2004963090 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, -16)
+
+[node name="House4" parent="City" unique_id=1379095257 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 2)
+
+[node name="House5" parent="City" unique_id=816124997 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 2)
+
+[node name="House6" parent="City" unique_id=1591104547 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 18)
+
+[node name="House7" parent="City" unique_id=305519667 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 18)
+
+[node name="House8" parent="City" unique_id=391164628 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -18)
+
+[node name="House9" parent="City" unique_id=1089467823 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 18)
+
+[node name="House10" parent="City" unique_id=1897152448 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -18)
+
+[node name="House11" parent="City" unique_id=211349138 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -40)
+
+[node name="House12" parent="City" unique_id=2143636896 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -40)
+
+[node name="House13" parent="City" unique_id=2135874088 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 40)
+
+[node name="House14" parent="City" unique_id=137935185 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 40)
+
+[node name="House15" parent="City" unique_id=1110399406 instance=ExtResource("9_85g3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 18)
+
+[node name="RoadNorth" type="MeshInstance3D" parent="." unique_id=8656313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -30)
+mesh = SubResource("BoxMesh_85g3d")
+
+[node name="RoadSouth" type="MeshInstance3D" parent="." unique_id=898481264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 30)
+mesh = SubResource("BoxMesh_choun")
+
+[node name="RoadWest" type="MeshInstance3D" parent="." unique_id=1980461383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.02, 0)
+mesh = SubResource("BoxMesh_ya4ey")
+
+[node name="RoadEast" type="MeshInstance3D" parent="." unique_id=1576880550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.02, 0)
+mesh = SubResource("BoxMesh_eb6dy")
+
+[node name="SwingPoints" type="Node3D" parent="." unique_id=778885198]
+
+[node name="SwingPoint1" parent="SwingPoints" unique_id=936553670 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 14, 30)
+
+[node name="SwingPoint2" parent="SwingPoints" unique_id=318076823 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 30)
+
+[node name="SwingPoint3" parent="SwingPoints" unique_id=2029978650 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14, 30)
+
+[node name="SwingPoint4" parent="SwingPoints" unique_id=2110330696 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 14, 15)
+
+[node name="SwingPoint5" parent="SwingPoints" unique_id=1956306562 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 14, -5)
+
+[node name="SwingPoint6" parent="SwingPoints" unique_id=653965423 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 14, -20)
+
+[node name="SwingPoint7" parent="SwingPoints" unique_id=2036052908 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 14, -30)
+
+[node name="SwingPoint8" parent="SwingPoints" unique_id=697067031 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 14, -30)
+
+[node name="SwingPoint9" parent="SwingPoints" unique_id=306178396 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 14, -30)
+
+[node name="SwingPoint10" parent="SwingPoints" unique_id=419034093 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 14, -12)
+
+[node name="SwingPoint11" parent="SwingPoints" unique_id=1022790380 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 14, 8)
+
+[node name="SwingPoint12" parent="SwingPoints" unique_id=44800327 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 7.634)
+
+[node name="SwingPoint13" parent="SwingPoints" unique_id=1023955918 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 14, 8)
+
+[node name="SwingPoint14" parent="SwingPoints" unique_id=1101880587 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 14, 8)
