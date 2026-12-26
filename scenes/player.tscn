@@ -4,17 +4,44 @@
 [ext_resource type="Script" uid="uid://bbvr8cr8fc2ag" path="res://scripts/camera_rig.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://dmwu1nanba1yo" path="res://scripts/thrower.gd" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://c5k2n7i6pgrgk" path="res://scripts/web.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://piyrljlnvshc" path="res://scripts/speed_fx.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://b5wxd8cxt5y11" path="res://scripts/pose.gd" id="6_tuyoq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 radius = 0.4
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
-radius = 0.4
-height = 1.8
+radius = 0.3
+height = 1.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_g2els"]
 size = Vector3(0.2, 0.2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjrip"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dqkch"]
+material = SubResource("StandardMaterial3D_fjrip")
+size = Vector3(0.16, 0.16, 0.7)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ur7pv"]
+radius = 0.24
+height = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4r1p"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tuyoq"]
+material = SubResource("StandardMaterial3D_y4r1p")
+size = Vector3(0.22, 0.75, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2wvv"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_smehm"]
+material = SubResource("StandardMaterial3D_d2wvv")
+size = Vector3(0.16, 0.7, 0.16)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g2els"]
 radius = 1.3
@@ -37,6 +64,43 @@ top_radius = 0.03
 bottom_radius = 0.03
 height = 1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smehm"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_qlg0r"]
+material = SubResource("StandardMaterial3D_smehm")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dqkch"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuyoq"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dqkch"]
+material = SubResource("StandardMaterial3D_tuyoq")
+radius = 0.04
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlg0r"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_dqkch"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ur7pv"]
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_fjrip"]
+material = SubResource("StandardMaterial3D_ur7pv")
+inner_radius = 0.9
+
 [node name="Player" type="CharacterBody3D" unique_id=1253681866]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
@@ -48,15 +112,50 @@ shape = SubResource("CapsuleShape3D_u8vuu")
 [node name="Visual" type="Node3D" parent="." unique_id=474295572]
 
 [node name="Body" type="MeshInstance3D" parent="Visual" unique_id=534322341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 mesh = SubResource("CapsuleMesh_u8vuu")
 
 [node name="Nose" type="MeshInstance3D" parent="Visual" unique_id=479872333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -0.25)
 mesh = SubResource("BoxMesh_g2els")
 
 [node name="HoldPoint" type="Marker3D" parent="Visual" unique_id=168929082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.5, -0.4)
+
+[node name="Arm" type="Node3D" parent="Visual" unique_id=334430708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.55, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="Visual/Arm" unique_id=626389958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.35)
+mesh = SubResource("BoxMesh_dqkch")
+
+[node name="WebHand" type="Marker3D" parent="Visual/Arm" unique_id=1560748344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+
+[node name="Head" type="MeshInstance3D" parent="Visual" unique_id=471754498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("SphereMesh_ur7pv")
+
+[node name="LegL" type="Node3D" parent="Visual" unique_id=1987163837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual/LegL" unique_id=1705029998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, 0)
+mesh = SubResource("BoxMesh_tuyoq")
+
+[node name="LegR" type="Node3D" parent="Visual" unique_id=684315284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual/LegR" unique_id=1418376576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, 0)
+mesh = SubResource("BoxMesh_tuyoq")
+
+[node name="ArmR" type="Node3D" parent="Visual" unique_id=402311973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.55, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual/ArmR" unique_id=2070120789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("BoxMesh_smehm")
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=270454624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -173,6 +272,32 @@ mesh = SubResource("SphereMesh_g2els")
 
 [node name="Web" type="Node3D" parent="." unique_id=871178503]
 script = ExtResource("4_dqkch")
+web_range = 40.0
 
 [node name="Line" type="MeshInstance3D" parent="Web" unique_id=1520134305]
 mesh = SubResource("CylinderMesh_o6xl0")
+
+[node name="Tip" type="MeshInstance3D" parent="Web" unique_id=648679096]
+mesh = SubResource("SphereMesh_qlg0r")
+
+[node name="Trail" type="GPUParticles3D" parent="." unique_id=877961400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+emitting = false
+amount = 60
+lifetime = 0.35000000000000003
+process_material = SubResource("ParticleProcessMaterial_dqkch")
+draw_pass_1 = SubResource("SphereMesh_dqkch")
+
+[node name="Speedfx" type="Node3D" parent="." unique_id=478144326]
+script = ExtResource("5_qlg0r")
+
+[node name="Ribbons" type="MeshInstance3D" parent="Speedfx" unique_id=843341657]
+material_override = SubResource("StandardMaterial3D_qlg0r")
+mesh = SubResource("ImmediateMesh_dqkch")
+
+[node name="Burst" type="MeshInstance3D" parent="Speedfx" unique_id=493296944]
+mesh = SubResource("TorusMesh_fjrip")
+
+[node name="Pose" type="Node" parent="." unique_id=413477349]
+script = ExtResource("6_tuyoq")

@@ -1,7 +1,9 @@
 extends CharacterBody3D
 
-@export var walk_speed := 5.0
-@export var sprint_speed := 9.0
+@export var walk_speed := 9.0
+@export var sprint_speed := 16.0
+@export var ground_acceleration := 70.0
+@export var momentum_drag := 14.0
 @export var jump_velocity := 6.0
 @export var turn_speed := 12.0
 @export var super_jump_height := 12.0
@@ -74,6 +76,11 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor() and (flying or flat.length() > speed + 0.5):
 			var limit := maxf(flat.length(), speed)
 			flat = (flat + direction * air_acceleration * delta).limit_length(limit)
+		elif is_on_floor():
+			var wanted := direction * speed
+			var keeping := flat.length() > speed and direction.dot(flat) > 0.0
+			var rate := momentum_drag if keeping else ground_acceleration
+			flat = flat.move_toward(wanted, rate * delta)
 		else:
 			flat = direction * speed
 		velocity.x = flat.x

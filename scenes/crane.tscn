@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c8xcn5qoskjmb"]
+
+[ext_resource type="PackedScene" uid="uid://ceiob1njpvihf" path="res://scenes/swing_point.tscn" id="1_w5fhp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wn22d"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jvixv"]
+material = SubResource("StandardMaterial3D_wn22d")
+size = Vector3(1.2, 22, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvixv"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ro4ur"]
+material = SubResource("StandardMaterial3D_jvixv")
+size = Vector3(12, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro4ur"]
+albedo_color = Color(0.36910734, 0.36910734, 0.3691073, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_amhki"]
+material = SubResource("StandardMaterial3D_ro4ur")
+size = Vector3(2, 1.5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_004te"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_004te"]
+material = SubResource("StandardMaterial3D_004te")
+size = Vector3(0.1, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5rm6m"]
+size = Vector3(1.2, 22, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nevy5"]
+size = Vector3(12, 0.8, 0.8)
+
+[node name="Crane" type="StaticBody3D" unique_id=2032345214]
+
+[node name="Mast" type="MeshInstance3D" parent="." unique_id=1199378609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("BoxMesh_jvixv")
+
+[node name="Arm" type="MeshInstance3D" parent="." unique_id=108467914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 22, 0)
+mesh = SubResource("BoxMesh_ro4ur")
+
+[node name="Weight" type="MeshInstance3D" parent="." unique_id=148521837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 22, 0)
+mesh = SubResource("BoxMesh_amhki")
+
+[node name="Cable" type="MeshInstance3D" parent="." unique_id=2000796400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 19.6, 0)
+mesh = SubResource("BoxMesh_004te")
+
+[node name="SwingPoint" parent="." unique_id=936553670 instance=ExtResource("1_w5fhp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 17.5, 0)
+
+[node name="MastShape" type="CollisionShape3D" parent="." unique_id=1999746014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+shape = SubResource("BoxShape3D_5rm6m")
+
+[node name="ArmShape" type="CollisionShape3D" parent="." unique_id=1682932568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 22, 0)
+shape = SubResource("BoxShape3D_nevy5")

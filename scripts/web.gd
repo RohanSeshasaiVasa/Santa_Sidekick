@@ -11,11 +11,17 @@ extends Node3D
 @export var boost_multiplier := 1.15
 @export var release_boost := 3.0
 @export var max_speed := 30.0
+@export var shot_speed := 90.0
+@export var min_shot_time := 0.12
+@export var fov_kick := 10.0
 
 @onready var player: CharacterBody3D = get_parent()
 @onready var camera: Camera3D = $"../CameraRig/SpringArm3D/Camera3D"
 @onready var visual: Node3D = $"../Visual"
 @onready var line: MeshInstance3D = $Line
+@onready var tip: MeshInstance3D = $Tip
+@onready var arm: Node3D = $"../Visual/Arm"
+@onready var web_hand: Marker3D = $"../Visual/Arm/WebHand"
 
 var swinging := false
 var anchor := Vector3.ZERO
@@ -24,13 +30,23 @@ var rope_goal := 0.0
 var forward := Vector3.FORWARD
 var swing_time := 0.0
 var target: Node3D
+var shooting := false
+var shot_progress := 0.0
+var shot_time := 0.0
+var flash := 0.0
 
 func _ready() -> void:
 	line.top_level = true
 	line.hide()
+	tip.top_level = true
+	tip.hide()
 	
-func _physics_process(_delta: float) -> void:
-	var best  := _find_point() if not swinging else target
+func _physics_process(delta: float) -> void:
+	if shooting:
+		shot_progress += delta / shot_time
+		if shot_progress >= 1.0:
+			_hook()
+	var best := target if swinging or shooting else _find_point()
 	if target and target != best:
 		target.scale = Vector3.ONE
 	target = best
@@ -55,9 +71,16 @@ func _find_point() -> Node3D:
 	return best
 			
 func try_attach() -> bool:
-	if target == null:
+	if target == null or shooting:
 		return false
 	anchor = target.global_position
+	shot_time = maxf(_hand().distance_to(anchor) / shot_speed, min_shot_time)
+	shot_progress = 0.0
+	shooting  = true
+	return true
+	
+func _hook() -> void:
+	shooting = false
 	var flat := anchor - _hand()
 	flat.y = 0.0
 	forward = flat.normalized() if flat.length() > 1.0 else Vector3.FORWARD.rotated(Vector3.UP, camera.global_rotation.y)
@@ -69,7 +92,8 @@ func try_attach() -> bool:
 	player.velocity = forward * speed + Vector3.UP * maxf(player.velocity.y, 8.0)
 	swing_time = 0.0
 	swinging = true
-	return true
+	flash = 1.0
+	camera.fov += fov_kick
 	
 func swing(direction: Vector3, delta: float) -> void:
 	swing_time += delta
@@ -115,13 +139,29 @@ func _hand() -> Vector3:
 	return player.global_position + Vector3.UP * 1.4
 	
 func _process(delta: float) -> void:
-	line.visible = swinging
+	_aim_arm(delta)
+	line.visible = swinging or shooting
+	tip.visible = line.visible
+	flash = maxf(flash - delta * 5.0, 0.0)
 	var lean := 0.0
-	if swinging:
-		var offset := anchor - _hand()
+	if line.visible:
+		var start := web_hand.global_position
+		var end := start.lerp(anchor, shot_progress) if shooting else anchor
+		var offset := end - start
 		var up := offset.normalized()
 		var x := up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.99 else Vector3.RIGHT).normalized()
 		var z := x.cross(up)
-		line.global_transform = Transform3D(Basis(x, up * offset.length(), z), _hand() + offset * 0.5)
-		lean = -atan2(offset.dot(forward), offset.y)
+		line.global_transform = Transform3D(Basis(x, up * offset.length(), z), start + offset * 0.5)
+		tip.global_transform = Transform3D(Basis.from_scale(Vector3.ONE * (1.0 + flash * 8.0)), end) 
+	if swinging:
+		var rope := anchor - _hand()
+		lean = -atan2(rope.dot(forward), rope.y)
 	visual.rotation.x = lerp_angle(visual.rotation.x, lean, 10.0 * delta)
+
+func _aim_arm(delta: float) -> void:
+	if shooting or swinging:
+		var way := (anchor - arm.global_position).normalized()
+		arm.look_at(anchor, Vector3.BACK if absf(way.y) > 0.99 else Vector3.UP)
+	else:
+		var rest = Vector3(deg_to_rad(-90.0), 0.0, 0.0)
+		arm.rotation = arm.rotation.lerp(rest, 12.0 * delta)

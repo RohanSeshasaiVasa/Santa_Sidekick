@@ -6,10 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://dycviq0s0png2" path="res://scenes/parcel.tscn" id="4_jyhfs"]
 [ext_resource type="FontFile" uid="uid://bdef2qomv0h3q" path="res://assets_models/PixelifySans-Bold.ttf" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://dq5hjjs6yodo5" path="res://scripts/score.gd" id="5_tefeu"]
+[ext_resource type="Shader" uid="uid://birxxen226t04" path="res://assets_models/speed_lines.gdshader" id="5_ya4ey"]
 [ext_resource type="Script" uid="uid://bsluumg0k2cav" path="res://scripts/spawner.gd" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://cn10e1xnc20bn" path="res://scripts/target_marker.gd" id="7_trceg"]
 [ext_resource type="PackedScene" uid="uid://08wqnlsffl81" path="res://scenes/tower.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://bpsqfiyqwchu4" path="res://scenes/house.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://ceiob1njpvihf" path="res://scenes/swing_point.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://c8xcn5qoskjmb" path="res://scenes/crane.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://wrno6o4tf64m" path="res://scenes/lamp.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://qurmy70gpm8" path="res://scenes/xmas_tree.tscn" id="15_jkv2x"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_sgp6g"]
 size = Vector3(140, 1, 140)
@@ -23,6 +28,10 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
+shader = ExtResource("5_ya4ey")
+shader_parameter/strength = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_choun"]
 albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
@@ -52,6 +61,42 @@ albedo_color = Color(0.21176471, 0.27058825, 0.30980393, 1)
 material = SubResource("StandardMaterial3D_jkv2x")
 size = Vector3(6, 0.1, 54)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb6dy"]
+size = Vector3(1, 60, 142)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trceg"]
+size = Vector3(1, 60, 142)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a8y0u"]
+size = Vector3(142, 60, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkv2x"]
+size = Vector3(142, 60, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a8y0u"]
+sky_top_color = Color(0.023529412, 0.039215688, 0.12156863, 1)
+sky_horizon_color = Color(0.22745098, 0.18431373, 0.36078432, 1)
+ground_bottom_color = Color(0.043137256, 0.050980393, 0.10980392, 1)
+ground_horizon_color = Color(0.22745098, 0.18431373, 0.36078432, 1)
+
+[sub_resource type="Sky" id="Sky_trceg"]
+sky_material = SubResource("ProceduralSkyMaterial_a8y0u")
+
+[sub_resource type="Environment" id="Environment_trceg"]
+background_mode = 2
+sky = SubResource("Sky_trceg")
+ambient_light_source = 2
+ambient_light_color = Color(0.3764706, 0.4392157, 0.6901961, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.16470589, 0.15686275, 0.3137255, 1)
+fog_density = 0.006
+fog_sky_affect = 0.2
+
 [node name="Main" type="Node3D" unique_id=1486461311]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1199461696]
@@ -65,6 +110,8 @@ shape = SubResource("BoxShape3D_sgp6g")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1811140770]
 transform = Transform3D(0.76604444, -0.45451945, 0.45451945, 0, 0.70710677, 0.70710677, -0.6427876, -0.5416752, 0.5416752, 0, 0, 0)
+light_color = Color(0.6156863, 0.7058824, 1, 1)
+light_energy = 0.25
 
 [node name="Player" parent="." unique_id=1253681866 instance=ExtResource("1_o5qli")]
 
@@ -82,6 +129,15 @@ speed = 8.0
 [node name="Hud" type="CanvasLayer" parent="." unique_id=1539812822]
 process_mode = 3
 script = ExtResource("5_tefeu")
+
+[node name="SpeedLines" type="ColorRect" parent="Hud" unique_id=1452439578]
+material = SubResource("ShaderMaterial_dqkch")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="ScoreLabel" type="Label" parent="Hud" unique_id=222193376]
 offset_left = 20.0
@@ -156,6 +212,42 @@ offset_top = -9.0
 offset_right = 1.0
 offset_bottom = 9.0
 mouse_filter = 2
+
+[node name="TargetMarker" type="Control" parent="Hud" unique_id=1672492790]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("7_trceg")
+
+[node name="Diamond" type="ColorRect" parent="Hud/TargetMarker" unique_id=1417360768]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+rotation = 0.7853982
+pivot_offset = Vector2(11, 11)
+color = Color(1, 1, 0, 1)
+
+[node name="Centre" type="ColorRect" parent="Hud/TargetMarker" unique_id=2005450728]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+rotation = 0.7853982
+pivot_offset = Vector2(5, 5)
+
+[node name="Distance" type="Label" parent="Hud/TargetMarker" unique_id=2065013648]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 18.0
+offset_right = 40.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+horizontal_alignment = 1
 
 [node name="Spawner" type="Node3D" parent="." unique_id=583909646]
 script = ExtResource("6_tefeu")
@@ -276,10 +368,100 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 14, -12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 14, 8)
 
 [node name="SwingPoint12" parent="SwingPoints" unique_id=44800327 instance=ExtResource("10_choun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 7.634)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
 
 [node name="SwingPoint13" parent="SwingPoints" unique_id=1023955918 instance=ExtResource("10_choun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 14, 8)
 
 [node name="SwingPoint14" parent="SwingPoints" unique_id=1101880587 instance=ExtResource("10_choun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 14, 8)
+
+[node name="SwingPoint15" parent="SwingPoints" unique_id=1064713452 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 20, -6)
+
+[node name="SwingPoint16" parent="SwingPoints" unique_id=1309482916 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 20, -5)
+
+[node name="SwingPoint17" parent="SwingPoints" unique_id=2144487138 instance=ExtResource("10_choun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 12)
+
+[node name="Cranes" type="Node3D" parent="." unique_id=1606088197]
+
+[node name="Crane1" parent="Cranes" unique_id=2032345214 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 43, 0, 43)
+
+[node name="Crane2" parent="Cranes" unique_id=1126401875 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -43, 0, 43)
+
+[node name="Crane3" parent="Cranes" unique_id=689216123 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -43, 0, -43)
+
+[node name="Crane4" parent="Cranes" unique_id=1343098967 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 43, 0, -43)
+
+[node name="Crane5" parent="Cranes" unique_id=1544733436 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 52, 0, 0)
+
+[node name="Crane6" parent="Cranes" unique_id=604971219 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0, 0)
+
+[node name="Crane7" parent="Cranes" unique_id=1836933589 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 52)
+
+[node name="Crane8" parent="Cranes" unique_id=849812641 instance=ExtResource("12_eb6dy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -52)
+
+[node name="Boundary" type="StaticBody3D" parent="." unique_id=488283872]
+
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="Boundary" unique_id=208354489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.5, 30, 0)
+shape = SubResource("BoxShape3D_eb6dy")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Boundary" unique_id=1141361634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.5, 30, 0)
+shape = SubResource("BoxShape3D_trceg")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Boundary" unique_id=1703929362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 70.5)
+shape = SubResource("BoxShape3D_a8y0u")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Boundary" unique_id=366283750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -70.5)
+shape = SubResource("BoxShape3D_jkv2x")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=176824620]
+environment = SubResource("Environment_trceg")
+
+[node name="Lamps" type="Node3D" parent="." unique_id=1386802248]
+
+[node name="Lamp1" parent="Lamps" unique_id=1623280517 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 25)
+
+[node name="Lamp2" parent="Lamps" unique_id=543437065 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25)
+
+[node name="Lamp3" parent="Lamps" unique_id=471277432 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 25)
+
+[node name="Lamp4" parent="Lamps" unique_id=1964318501 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 9)
+
+[node name="Lamp5" parent="Lamps" unique_id=276148922 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -9)
+
+[node name="Lamp6" parent="Lamps" unique_id=1351599966 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -25)
+
+[node name="Lamp7" parent="Lamps" unique_id=1148878431 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="Lamp8" parent="Lamps" unique_id=1845100720 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -25)
+
+[node name="Lamp9" parent="Lamps" unique_id=2060121796 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -9, 0)
+
+[node name="Lamp10" parent="Lamps" unique_id=1476529870 instance=ExtResource("14_a8y0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 9)
+
+[node name="XmasTree" parent="." unique_id=1128462746 instance=ExtResource("15_jkv2x")]

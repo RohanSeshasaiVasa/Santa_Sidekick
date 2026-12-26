@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://wrno6o4tf64m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60c0r"]
+albedo_color = Color(0.3390949, 0.3390949, 0.3390949, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_72t4t"]
+material = SubResource("StandardMaterial3D_60c0r")
+top_radius = 0.08
+bottom_radius = 0.12
+height = 4.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3gd7"]
+albedo_color = Color(1, 0.7607843, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.7607843, 0.4, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_f2tjl"]
+material = SubResource("StandardMaterial3D_f3gd7")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ba3iu"]
+height = 4.5
+radius = 0.15
+
+[node name="Lamp" type="StaticBody3D" unique_id=1623280517]
+
+[node name="Pole" type="MeshInstance3D" parent="." unique_id=626247655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("CylinderMesh_72t4t")
+
+[node name="Bulb" type="MeshInstance3D" parent="." unique_id=908053426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+mesh = SubResource("SphereMesh_f2tjl")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=195986292]
+light_color = Color(1, 0.7058824, 0.36078432, 1)
+light_energy = 2.0
+omni_range = 12.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=176535247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("CylinderShape3D_ba3iu")
