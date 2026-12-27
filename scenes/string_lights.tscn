@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://5qme15g1j522"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi7bx"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tust1"]
+material = SubResource("StandardMaterial3D_gi7bx")
+size = Vector3(7.4, 0.04, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnvk0"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_kslnm"]
+material = SubResource("StandardMaterial3D_gnvk0")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidyn"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_s6inj"]
+material = SubResource("StandardMaterial3D_sidyn")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0v1s"]
+albedo_color = Color(0, 0, 1, 1)
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_7b3q0"]
+material = SubResource("StandardMaterial3D_g0v1s")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_00wn2"]
+albedo_color = Color(0, 1, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_torwf"]
+material = SubResource("StandardMaterial3D_00wn2")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tskev"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sbu5e"]
+material = SubResource("StandardMaterial3D_tskev")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opdjg"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_mqfep"]
+material = SubResource("StandardMaterial3D_opdjg")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m6ru1"]
+albedo_color = Color(0, 0, 1, 1)
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_c6t2e"]
+material = SubResource("StandardMaterial3D_m6ru1")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kslnm"]
+albedo_color = Color(0, 1, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_8mxxe"]
+material = SubResource("StandardMaterial3D_kslnm")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7b3q0"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_jencf"]
+material = SubResource("StandardMaterial3D_7b3q0")
+radius = 0.12
+height = 0.24
+
+[node name="StringLights" type="Node3D" unique_id=2096888255]
+
+[node name="Wire" type="MeshInstance3D" parent="." unique_id=801494901]
+mesh = SubResource("BoxMesh_tust1")
+
+[node name="Bulb1" type="MeshInstance3D" parent="." unique_id=292366071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, -0.12, 0)
+mesh = SubResource("SphereMesh_kslnm")
+
+[node name="Bulb2" type="MeshInstance3D" parent="." unique_id=689578308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, -0.2, 0)
+mesh = SubResource("SphereMesh_s6inj")
+
+[node name="Bulb3" type="MeshInstance3D" parent="." unique_id=59283914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.12, 0)
+mesh = SubResource("SphereMesh_7b3q0")
+
+[node name="Bulb4" type="MeshInstance3D" parent="." unique_id=1185936947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, -0.2, 0)
+mesh = SubResource("SphereMesh_torwf")
+
+[node name="Bulb5" type="MeshInstance3D" parent="." unique_id=1012615971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("SphereMesh_sbu5e")
+
+[node name="Bulb6" type="MeshInstance3D" parent="." unique_id=1213133232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, -0.2, 0)
+mesh = SubResource("SphereMesh_mqfep")
+
+[node name="Bulb7" type="MeshInstance3D" parent="." unique_id=2052219949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.12, 0)
+mesh = SubResource("SphereMesh_c6t2e")
+
+[node name="Bulb8" type="MeshInstance3D" parent="." unique_id=142654452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, -0.2, 0)
+mesh = SubResource("SphereMesh_8mxxe")
+
+[node name="Bulb9" type="MeshInstance3D" parent="." unique_id=522007429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, -0.12, 0)
+mesh = SubResource("SphereMesh_jencf")

@@ -114,6 +114,7 @@ light_color = Color(0.6156863, 0.7058824, 1, 1)
 light_energy = 0.25
 
 [node name="Player" parent="." unique_id=1253681866 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.87888, 12.34676)
 
 [node name="VanPath" type="Path3D" parent="." unique_id=71994607]
 curve = SubResource("Curve3D_jyhfs")
@@ -278,7 +279,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 
 [node name="House3" parent="City" unique_id=2004963090 instance=ExtResource("9_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
 
 [node name="House4" parent="City" unique_id=1379095257 instance=ExtResource("9_85g3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 2)
@@ -333,6 +334,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.02, 0)
 mesh = SubResource("BoxMesh_eb6dy")
 
 [node name="SwingPoints" type="Node3D" parent="." unique_id=778885198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 
 [node name="SwingPoint1" parent="SwingPoints" unique_id=936553670 instance=ExtResource("10_choun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 14, 30)
@@ -459,7 +461,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -25)
 
 [node name="Lamp9" parent="Lamps" unique_id=2060121796 instance=ExtResource("14_a8y0u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -9)
 
 [node name="Lamp10" parent="Lamps" unique_id=1476529870 instance=ExtResource("14_a8y0u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 9)

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bpsqfiyqwchu4"]
 
+[ext_resource type="PackedScene" uid="uid://5qme15g1j522" path="res://scenes/string_lights.tscn" id="1_d7po0"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f74lx"]
 albedo_color = Color(1, 0, 0, 1)
 
@@ -21,9 +23,10 @@ material = SubResource("StandardMaterial3D_qtlar")
 size = Vector3(1.4, 2.4, 0.15)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rk7hg"]
-albedo_color = Color(1, 0.36078432, 0, 1)
+albedo_color = Color(1, 0.7058824, 0.36078432, 1)
 emission_enabled = true
-emission_energy_multiplier = 2.0
+emission = Color(1, 0.7058824, 0.36078432, 1)
+emission_energy_multiplier = 1.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_rk7hg"]
 material = SubResource("StandardMaterial3D_rk7hg")
@@ -31,6 +34,21 @@ size = Vector3(1.6, 1.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_se78b"]
 size = Vector3(8, 6.4, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_se78b"]
+albedo_color = Color(0.12156863, 0.47843137, 0.24705882, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_d7po0"]
+material = SubResource("StandardMaterial3D_se78b")
+inner_radius = 0.28
+outer_radius = 0.46
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3bgk5"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_se78b"]
+material = SubResource("StandardMaterial3D_3bgk5")
+size = Vector3(0.3, 0.16, 0.1)
 
 [node name="House" type="StaticBody3D" unique_id=2018808898]
 
@@ -65,3 +83,23 @@ mesh = SubResource("BoxMesh_rk7hg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=313244779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 shape = SubResource("BoxShape3D_se78b")
+
+[node name="LightsFront" parent="." unique_id=2096888255 instance=ExtResource("1_d7po0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 4.15)
+
+[node name="LightBack" parent="." unique_id=1358739611 instance=ExtResource("1_d7po0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, -4.15)
+
+[node name="LightsRight" parent="." unique_id=425691147 instance=ExtResource("1_d7po0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.15, 5.7, 0)
+
+[node name="LightsLeft" parent="." unique_id=1496893605 instance=ExtResource("1_d7po0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.15, 5.7, 0)
+
+[node name="Wreath" type="MeshInstance3D" parent="." unique_id=1862726137]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.7, 4.16)
+mesh = SubResource("TorusMesh_d7po0")
+
+[node name="Bow" type="MeshInstance3D" parent="." unique_id=1913184079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 4.28)
+mesh = SubResource("BoxMesh_se78b")

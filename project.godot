@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Santa_Sidekick"
-run/main_scene="uid://ijyi04anyrvi"
+run/main_scene="uid://b66vhen8hhyoj"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

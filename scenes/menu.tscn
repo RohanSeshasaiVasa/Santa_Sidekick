@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://b66vhen8hhyoj"]
+
+[ext_resource type="Script" uid="uid://dluy3uht2d0n7" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="PackedScene" uid="uid://qurmy70gpm8" path="res://scenes/xmas_tree.tscn" id="2_mhnvy"]
+[ext_resource type="PackedScene" uid="uid://bpsqfiyqwchu4" path="res://scenes/house.tscn" id="3_4ytvr"]
+[ext_resource type="PackedScene" uid="uid://wrno6o4tf64m" path="res://scenes/lamp.tscn" id="4_g3eks"]
+[ext_resource type="FontFile" uid="uid://bdef2qomv0h3q" path="res://assets_models/PixelifySans-Bold.ttf" id="5_4ytvr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqeox"]
+sky_top_color = Color(0.023529412, 0.039215688, 0.12156863, 1)
+sky_horizon_color = Color(0.22745098, 0.18431373, 0.36078432, 1)
+ground_bottom_color = Color(0.043137256, 0.050980393, 0.10980392, 1)
+ground_horizon_color = Color(0.22745098, 0.18431373, 0.36078432, 1)
+
+[sub_resource type="Sky" id="Sky_trceg"]
+sky_material = SubResource("ProceduralSkyMaterial_yqeox")
+
+[sub_resource type="Environment" id="Environment_vjb58"]
+background_mode = 2
+sky = SubResource("Sky_trceg")
+ambient_light_source = 2
+ambient_light_color = Color(0.3764706, 0.4392157, 0.6901961, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.16470589, 0.15686275, 0.3137255, 1)
+fog_density = 0.006
+fog_sky_affect = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ytvr"]
+albedo_color = Color(0.8, 0.8509804, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v86rl"]
+material = SubResource("StandardMaterial3D_4ytvr")
+size = Vector3(80, 1, 80)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mhnvy"]
+emission_shape_scale = Vector3(28, 1, 28)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 1.5
+initial_velocity_max = 2.5
+gravity = Vector3(0.3, -0.1, 0)
+scale_min = 0.59999996
+scale_max = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v2ag"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_4ytvr"]
+material = SubResource("StandardMaterial3D_3v2ag")
+radius = 0.035
+height = 0.07
+radial_segments = 6
+rings = 3
+
+[node name="Menu" type="Node3D" unique_id=970655267]
+script = ExtResource("1_yqeox")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1267803412]
+environment = SubResource("Environment_vjb58")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=255757001]
+transform = Transform3D(0.76604444, -0.45451945, 0.45451945, 0, 0.70710677, 0.70710677, -0.6427876, -0.5416752, 0.5416752, 0, 0, 0)
+light_color = Color(0.6156863, 0.7058824, 1, 1)
+light_energy = 0.25
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1274050318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_v86rl")
+
+[node name="XmasTree" parent="." unique_id=1128462746 instance=ExtResource("2_mhnvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="House1" parent="." unique_id=2018808898 instance=ExtResource("3_4ytvr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -14)
+
+[node name="House2" parent="." unique_id=949935258 instance=ExtResource("3_4ytvr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -12)
+
+[node name="Lamp" parent="." unique_id=1623280517 instance=ExtResource("4_g3eks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 1)
+
+[node name="Snow" type="GPUParticles3D" parent="." unique_id=1098262316]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 10, 0)
+amount = 3000
+lifetime = 8.0
+preprocess = 8.0
+visibility_aabb = AABB(-40, -30, -40, 80, 45, 80)
+process_material = SubResource("ParticleProcessMaterial_mhnvy")
+draw_pass_1 = SubResource("SphereMesh_4ytvr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=311227191]
+transform = Transform3D(1, 0, 0, 0, 0.99939084, -0.034899496, 0, 0.034899496, 0.99939084, 0, 4, 13)
+fov = 60.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=394757690]
+
+[node name="Title" type="Label" parent="UI" unique_id=1097323634]
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 227.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.3019608, 1)
+theme_override_colors/font_outline_color = Color(0.5019608, 0.050980393, 0.078431375, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 72
+text = "Sleigh the Delivery"
+
+[node name="Buttons" type="VBoxContainer" parent="UI" unique_id=1649931457]
+offset_left = 80.0
+offset_top = 240.0
+offset_right = 360.0
+offset_bottom = 500.0
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="UI/Buttons" unique_id=1684361033]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 28
+text = "Play"
+
+[node name="HowButton" type="Button" parent="UI/Buttons" unique_id=587486368]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 28
+text = "How to Play"
+
+[node name="AboutButton" type="Button" parent="UI/Buttons" unique_id=1734334638]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 28
+text = "About"
+
+[node name="QuitButton" type="Button" parent="UI/Buttons" unique_id=1930691078]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 28
+text = "Quit
+"
+
+[node name="InfoPanel" type="PanelContainer" parent="UI" unique_id=8044103]
+visible = false
+offset_left = 80.0
+offset_top = 220.0
+offset_right = 680.0
+offset_bottom = 580.0
+
+[node name="Box" type="VBoxContainer" parent="UI/InfoPanel" unique_id=1665844696]
+layout_mode = 2
+
+[node name="InfoText" type="Label" parent="UI/InfoPanel/Box" unique_id=1268321738]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="UI/InfoPanel/Box" unique_id=29097127]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Back"

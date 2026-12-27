@@ -4,9 +4,12 @@ extends Node3D
 @export var aim_angle := 45.0
 @export var start_speed := 12.0
 @export var swing_push := 14.0
+@export var pump_speed := 18.0
+@export var swing_gravity := 2.2
+@export var rope_pull := 6.0
+@export var swing_camera := 7.5
 @export var steer_force := 12.0
-@export var reel_speed := 16.0
-@export var ground_clearance := 4.5
+@export var ground_clearance := 4.0
 @export var boost_speed := 18.0
 @export var boost_multiplier := 1.15
 @export var release_boost := 3.0
@@ -16,8 +19,11 @@ extends Node3D
 @export var fov_kick := 10.0
 
 @onready var player: CharacterBody3D = get_parent()
+@onready var thrower: Node3D = $"../Thrower"
 @onready var camera: Camera3D = $"../CameraRig/SpringArm3D/Camera3D"
 @onready var visual: Node3D = $"../Visual"
+@onready var spring: SpringArm3D = $"../CameraRig/SpringArm3D"
+@onready var camera_length: float = spring.spring_length
 @onready var line: MeshInstance3D = $Line
 @onready var tip: MeshInstance3D = $Tip
 @onready var arm: Node3D = $"../Visual/Arm"
@@ -27,6 +33,8 @@ var swinging := false
 var anchor := Vector3.ZERO
 var rope_length := 0.0
 var rope_goal := 0.0
+var rope_start := 0.0
+var start_angle := 0.0
 var forward := Vector3.FORWARD
 var swing_time := 0.0
 var target: Node3D
@@ -88,8 +96,10 @@ func _hook() -> void:
 	var below := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(anchor, anchor + Vector3.DOWN * 60.0, 1))
 	var ground: float = below.position.y if below else 0.0
 	rope_goal = clampf(anchor.y - ground - ground_clearance, 4.0, maxf(rope_length, 4.0))
+	rope_start = rope_length
+	start_angle = maxf((_hand() - anchor).angle_to(Vector3.DOWN), 0.1)
 	var speed := maxf(Vector2(player.velocity.x, player.velocity.z).length(), start_speed)
-	player.velocity = forward * speed + Vector3.UP * maxf(player.velocity.y, 8.0)
+	player.velocity = forward * speed + Vector3.UP * maxf(player.velocity.y, 10.0)
 	swing_time = 0.0
 	swinging = true
 	flash = 1.0
@@ -100,11 +110,11 @@ func swing(direction: Vector3, delta: float) -> void:
 	if Input.is_action_just_pressed("jump") or not Input.is_action_pressed("web"):
 		_boost()
 		return
-	if player.is_on_floor() and swing_time > 0.5:
-		swinging = false
-		return
-		
-	rope_length = move_toward(rope_length, rope_goal, reel_speed * delta)
+	player.wall_cooldown = 0.1
+	
+	var angle := (_hand() - anchor).angle_to(Vector3.DOWN)
+	var bend := clampf(pow(angle / start_angle, 2.0), 0.0, 1.0)
+	rope_length = minf(rope_length, lerpf(rope_goal, rope_start, bend))
 	var offset := anchor - _hand()
 	var distance := offset.length()
 	var inward := offset / distance
@@ -112,18 +122,20 @@ func swing(direction: Vector3, delta: float) -> void:
 	var tangent := (forward - inward * forward.dot(inward)).normalized()
 	
 	var velocity := player.velocity
-	velocity += player.get_gravity() * delta
-	velocity += tangent * swing_push * delta
+	velocity += player.get_gravity() * swing_gravity * delta
+	var heading := 1.0 if velocity.dot(tangent) >= -0.5 else -1.0
+	if angle < 0.6 and velocity.length() < pump_speed:
+		velocity += tangent * heading * swing_push * delta
 	velocity += side * steer_force * delta
 	if distance > rope_length:
 		var outward_speed := velocity.dot(-inward)
 		if outward_speed > 0.0:
 			velocity += inward * outward_speed
-		velocity += inward * minf(distance - rope_length, 3.0) * 20.0 * delta
+		var pull := minf(distance - rope_length, 3.0) * rope_pull
+		var inward_speed := velocity.dot(inward)
+		if inward_speed < pull:
+			velocity += inward * (pull - inward_speed)
 	player.velocity = velocity.limit_length(max_speed)
-	
-	if swing_time > 0.3 and offset.dot(forward) < -rope_length * 0.7:
-		_boost()
 	
 func _boost() -> void:
 	swinging = false
@@ -140,6 +152,8 @@ func _hand() -> Vector3:
 	
 func _process(delta: float) -> void:
 	_aim_arm(delta)
+	var length := swing_camera if swinging else camera_length
+	spring.spring_length = lerpf(spring.spring_length, length, 1.0 - exp(-4.0 * delta))
 	line.visible = swinging or shooting
 	tip.visible = line.visible
 	flash = maxf(flash - delta * 5.0, 0.0)
@@ -156,6 +170,8 @@ func _process(delta: float) -> void:
 	if swinging:
 		var rope := anchor - _hand()
 		lean = -atan2(rope.dot(forward), rope.y)
+		if not thrower.charging:
+			visual.rotation.y = atan2(-forward.x, -forward.z)
 	visual.rotation.x = lerp_angle(visual.rotation.x, lean, 10.0 * delta)
 
 func _aim_arm(delta: float) -> void:

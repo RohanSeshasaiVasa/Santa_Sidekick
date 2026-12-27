@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 		_check_wall(input)
 		return
 	
+	visual.rotation.y = lerp_angle(visual.rotation.y, camera_rig.rotation.y, turn_speed * delta)
+	
 	if not is_on_floor():
 		var gravity_scale := air_gravity if flying else 1.0
 		velocity += get_gravity() * gravity_scale * delta
